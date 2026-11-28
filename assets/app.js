@@ -27,7 +27,7 @@
         return {
           label: String(item.label || ''),
           tone: item.tone === 'base' || item.tone === 'accent' ? item.tone : '',
-          variant: ['red', 'yellow', 'indigo', 'berry', 'citrus', 'herb', 'sweet', 'holiday', 'warm', 'herbal', 'sweet-tart', 'spiced', 'hot', 'energy', 'smooth', 'Rich', 'tropic', 'Crisp', 'Layered', 'classic', 'deep', 'celebrate', 'cherry', 'spice'].indexOf(item.variant) !== -1 ? item.variant : '',
+          variant: ['red', 'yellow', 'indigo', 'berry', 'citrus', 'herb', 'sweet', 'holiday', 'warm', 'herbal', 'sweet-tart', 'spiced', 'hot', 'energy', 'smooth', 'Rich', 'tropic', 'Crisp', 'Layered', 'classic', 'deep', 'celebrate', 'cherry', 'spice', 'Spiced', 'Zesty', 'Warming', 'Creamy'].indexOf(item.variant) !== -1 ? item.variant : '',
           text: String(item.text || '')
         };
       }
