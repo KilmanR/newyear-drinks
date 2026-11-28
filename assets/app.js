@@ -73,7 +73,7 @@
   function drinkItem(recipe, index) {
     return '<button class="drink-item" type="button" data-id="' + escapeHtml(recipe.id) + '" aria-expanded="false">' +
       '<span class="num">' + (index + 1) + '.</span>' +
-      '<span class="drink-name">' + escapeHtml(recipe.name) + '</span>' +
+      '<span class="drink-name is-' + recipe.category + '">' + escapeHtml(recipe.name) + '</span>' +
       '<span class="drink-time">' + escapeHtml(recipe.time) + '</span>' +
     '</button>';
   }
@@ -90,7 +90,7 @@
       ? '<img class="card-image" data-src="' + escapeHtml(recipe.image) + '" alt="' + escapeHtml(recipe.name) + '" loading="lazy">'
       : '';
     return '' +
-      '<h3>' + escapeHtml(recipe.name) + '</h3>' +
+      '<h3 class="is-' + recipe.category + '">' + escapeHtml(recipe.name) + '</h3>' +
       '<p class="tagline">' + escapeHtml(recipe.tagline) + '</p>' +
       '<div class="meta">' + meta + '</div>' +
       image +

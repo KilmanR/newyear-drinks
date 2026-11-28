@@ -276,6 +276,10 @@ main { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding
 
 .drink-item .drink-name { flex: 1; }
 
+.drink-name.is-hot, .recipe-panel h3.is-hot { font-weight: 700; color: var(--cranberry); }
+
+.drink-name.is-cold, .recipe-panel h3.is-cold { font-style: italic; color: var(--v-indigo); }
+
 .drink-item .drink-time { font-size: .8rem; color: var(--muted); white-space: nowrap; }
 
 .recipe-panel[hidden] { display: none; }
