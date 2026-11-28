@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новогодние безалкогольные напитки</title>
+  <meta name="description" content="Горячие и холодные безалкогольные напитки для новогоднего стола.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/style.css?v=12">
+</head>
+<body>
+  <div class="snow" aria-hidden="true">
+    <span class="snowflake"></span><span class="snowflake"></span>
+    <span class="snowflake"></span><span class="snowflake"></span>
+    <span class="snowflake"></span><span class="snowflake"></span>
+    <span class="snowflake"></span><span class="snowflake"></span>
+    <span class="snowflake"></span><span class="snowflake"></span>
+    <span class="snowflake"></span><span class="snowflake"></span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-decor" aria-hidden="true">
+      <span class="garland-top"></span>
+      <span class="garland-left"></span>
+    </div>
+    <img class="hero-image" src="assets/goat.png" alt="">
+    <div class="hero-inner">
+      <p class="eyebrow">Без алкоголя · праздничный стол</p>
+      <h1>Новогодние<br>напитки</h1>
+      <p class="lead">Согревающее и освежающее — всё в одном месте. Выбирайте по настроению.</p>
+      <nav class="nav" aria-label="Категории">
+        <a href="#hot">Горячие <span class="count" data-count="hot">0</span></a>
+        <a href="#cold">Холодные <span class="count" data-count="cold">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hot" class="section">
+      <div class="section-head">
+        <h2>Горячие</h2>
+        <p>Для морозного вечера: чай, глинтвейн без вина, пунш.</p>
+      </div>
+      <div class="grid" data-grid="hot"></div>
+    </section>
+
+    <section id="cold" class="section">
+      <div class="section-head">
+        <h2>Холодные</h2>
+        <p>Морсы, лимонады и коктейли без алкоголя.</p>
+      </div>
+      <div class="grid" data-grid="cold"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Только безалкогольные рецепты · сделано для новогоднего стола</p>
+  </footer>
+
+  <script src="data/recipes.js?v=12"></script>
+  <script src="assets/app.js?v=12"></script>
+</body>
+</html>
