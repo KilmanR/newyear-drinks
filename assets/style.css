@@ -369,6 +369,6 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--page-line);
 
 @media (max-width: 600px) {
   .hero-inner { padding: 52px 20px 44px; }
-  .hero-image { width: 58vw; right: -10%; opacity: .85; }
+  .hero-image { width: 46vw; right: -14%; top: 68%; opacity: .6; }
   main { padding: 0 20px 48px; }
 }

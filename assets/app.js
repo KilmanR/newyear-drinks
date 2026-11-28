@@ -76,16 +76,16 @@
       ? '<p class="note">' + escapeHtml(recipe.note) + '</p>'
       : '';
     var image = recipe.image
-      ? '<img class="card-image" src="' + escapeHtml(recipe.image) + '" alt="' + escapeHtml(recipe.name) + '">'
+      ? '<img class="card-image" data-src="' + escapeHtml(recipe.image) + '" alt="' + escapeHtml(recipe.name) + '" loading="lazy">'
       : '';
     return '' +
       '<article class="card" id="' + escapeHtml(recipe.id) + '">' +
-        image +
         '<h3>' + escapeHtml(recipe.name) + '</h3>' +
         '<p class="tagline">' + escapeHtml(recipe.tagline) + '</p>' +
         '<div class="meta">' + meta + '</div>' +
         '<button class="toggle" type="button" aria-expanded="false">Показать рецепт</button>' +
         '<div class="details" hidden>' +
+          image +
           renderList(recipe.ingredients, 'ul') +
           renderList(recipe.steps, 'ol') +
           note +
@@ -139,6 +139,13 @@
     var details = button.parentElement.querySelector('.details');
     var open = details.hidden;
     details.hidden = !open;
+    if (open) {
+      var image = details.querySelector('.card-image[data-src]');
+      if (image) {
+        image.src = image.getAttribute('data-src');
+        image.removeAttribute('data-src');
+      }
+    }
     button.textContent = open ? 'Скрыть рецепт' : 'Показать рецепт';
     button.setAttribute('aria-expanded', String(open));
   });
