@@ -354,6 +354,10 @@ main { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding
 
 .v-celebrate { color: #2e7d32; }
 
+.v-cherry { color: #ad1457; }
+
+.v-spice { color: #e65100; }
+
 .note { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--gold); background: rgba(217,164,65,.1); font-size: .92rem; }
 
 .empty {
