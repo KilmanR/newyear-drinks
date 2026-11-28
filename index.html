@@ -6,7 +6,7 @@
   <title>Новогодние безалкогольные напитки</title>
   <meta name="description" content="Горячие и холодные безалкогольные напитки для новогоднего стола.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/style.css?v=15">
+  <link rel="stylesheet" href="assets/style.css?v=16">
 </head>
 <body>
   <div class="snow" aria-hidden="true">
@@ -36,28 +36,32 @@
   </header>
 
   <main>
-    <section id="hot" class="section">
-      <div class="section-head">
-        <h2>Горячие</h2>
-        <p>Для морозного вечера: чай, глинтвейн без вина, пунш.</p>
-      </div>
-      <div class="grid" data-grid="hot"></div>
-    </section>
+    <div class="columns">
+      <section id="hot" class="section">
+        <div class="section-head">
+          <h2>Горячие</h2>
+          <p>Для морозного вечера: чай, глинтвейн без вина, пунш.</p>
+        </div>
+        <div class="drink-list" data-list="hot"></div>
+      </section>
 
-    <section id="cold" class="section">
-      <div class="section-head">
-        <h2>Холодные</h2>
-        <p>Морсы, лимонады и коктейли без алкоголя.</p>
-      </div>
-      <div class="grid" data-grid="cold"></div>
-    </section>
+      <section id="cold" class="section">
+        <div class="section-head">
+          <h2>Холодные</h2>
+          <p>Морсы, лимонады и коктейли без алкоголя.</p>
+        </div>
+        <div class="drink-list" data-list="cold"></div>
+      </section>
+    </div>
+
+    <div id="recipe-panel" class="recipe-panel" hidden></div>
   </main>
 
   <footer>
     <p>Только безалкогольные рецепты · сделано для новогоднего стола</p>
   </footer>
 
-  <script src="data/recipes.js?v=15"></script>
-  <script src="assets/app.js?v=15"></script>
+  <script src="data/recipes.js?v=16"></script>
+  <script src="assets/app.js?v=16"></script>
 </body>
 </html>

@@ -248,15 +248,54 @@ main { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding
 
 .section-head p { margin: 6px 0 0; color: var(--page-muted); }
 
-.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
 
-.card {
-  border: 1px solid var(--line);
-  border-radius: 16px;
+.drink-list { display: flex; flex-direction: column; gap: 8px; }
+
+.drink-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
   background: #fff;
-  padding: 22px;
-  box-shadow: 0 8px 24px rgba(11,59,46,.06);
+  color: var(--pine);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
 }
+
+.drink-item:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(11,59,46,.15); }
+
+.drink-item.selected { border-color: var(--gold); background: rgba(217,164,65,.12); box-shadow: 0 0 0 3px rgba(217,164,65,.25); }
+
+.drink-item .num { min-width: 28px; font-weight: 700; color: var(--cranberry); }
+
+.drink-item .drink-name { flex: 1; }
+
+.drink-item .drink-time { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+
+.recipe-panel[hidden] { display: none; }
+
+.recipe-panel {
+  margin-top: 28px;
+  padding: 26px;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(11,59,46,.1);
+  animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.recipe-panel h3 { margin: 0 0 6px; color: var(--pine); font-size: 1.5rem; }
 
 .card-image {
   display: block;
@@ -265,11 +304,9 @@ main { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding
   height: auto;
   object-fit: contain;
   border-radius: 12px;
-  margin: 0 auto 16px;
+  margin: 0 auto 18px;
   background: rgba(11,59,46,.06);
 }
-
-.card h3 { margin: 0 0 6px; color: var(--pine); font-size: 1.25rem; }
 
 .tagline { margin: 0 0 14px; color: var(--muted); }
 
@@ -283,26 +320,11 @@ main { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding
   font-size: .8rem;
 }
 
-.toggle {
-  width: 100%;
-  padding: 9px 14px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--pine);
-  color: var(--cream);
-  font: inherit;
-  cursor: pointer;
-}
+.recipe-panel h4 { margin: 18px 0 8px; color: var(--cranberry); font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
 
-.toggle:hover { background: var(--pine-soft); }
+.recipe-panel ul, .recipe-panel ol { margin: 0; padding-left: 20px; }
 
-.details[hidden] { display: none; }
-
-.details h4 { margin: 18px 0 8px; color: var(--cranberry); font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; }
-
-.details ul, .details ol { margin: 0; padding-left: 20px; }
-
-.details li { margin-bottom: 6px; }
+.recipe-panel li { margin-bottom: 6px; }
 
 .ing-label { font-weight: 700; }
 
@@ -375,4 +397,7 @@ footer { position: relative; z-index: 1; border-top: 1px solid var(--page-line);
   .hero-inner { padding: 52px 20px 44px; }
   .hero-image { width: 46vw; right: -14%; top: 68%; opacity: .6; }
   main { padding: 0 20px 48px; }
+  .columns { grid-template-columns: 1fr; gap: 12px; }
+  .section { padding-top: 32px; }
+  .recipe-panel { padding: 18px; }
 }

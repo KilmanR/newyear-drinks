@@ -67,7 +67,18 @@
     return '<h4>' + (tag === 'ul' ? 'Ингредиенты' : 'Приготовление') + '</h4><' + tag + '>' + body + '</' + tag + '>';
   }
 
-  function card(recipe) {
+  var allRecipes = [];
+  var openId = '';
+
+  function drinkItem(recipe, index) {
+    return '<button class="drink-item" type="button" data-id="' + escapeHtml(recipe.id) + '" aria-expanded="false">' +
+      '<span class="num">' + (index + 1) + '.</span>' +
+      '<span class="drink-name">' + escapeHtml(recipe.name) + '</span>' +
+      '<span class="drink-time">' + escapeHtml(recipe.time) + '</span>' +
+    '</button>';
+  }
+
+  function recipePanel(recipe) {
     var meta = [
       recipe.time ? '<span class="pill">' + escapeHtml(recipe.time) + '</span>' : '',
       recipe.servings ? '<span class="pill">' + escapeHtml(recipe.servings) + '</span>' : ''
@@ -79,33 +90,67 @@
       ? '<img class="card-image" data-src="' + escapeHtml(recipe.image) + '" alt="' + escapeHtml(recipe.name) + '" loading="lazy">'
       : '';
     return '' +
-      '<article class="card" id="' + escapeHtml(recipe.id) + '">' +
-        '<h3>' + escapeHtml(recipe.name) + '</h3>' +
-        '<p class="tagline">' + escapeHtml(recipe.tagline) + '</p>' +
-        '<div class="meta">' + meta + '</div>' +
-        '<button class="toggle" type="button" aria-expanded="false">Показать рецепт</button>' +
-        '<div class="details" hidden>' +
-          image +
-          renderList(recipe.ingredients, 'ul') +
-          renderList(recipe.steps, 'ol') +
-          note +
-        '</div>' +
-      '</article>';
+      '<h3>' + escapeHtml(recipe.name) + '</h3>' +
+      '<p class="tagline">' + escapeHtml(recipe.tagline) + '</p>' +
+      '<div class="meta">' + meta + '</div>' +
+      image +
+      renderList(recipe.ingredients, 'ul') +
+      renderList(recipe.steps, 'ol') +
+      note;
   }
 
   function render() {
-    var recipes = (window.RECIPES || []).map(normalize);
+    allRecipes = (window.RECIPES || []).map(normalize);
     CATEGORIES.forEach(function (category) {
-      var grid = document.querySelector('[data-grid="' + category + '"]');
+      var list = document.querySelector('[data-list="' + category + '"]');
       var count = document.querySelector('[data-count="' + category + '"]');
-      var items = recipes.filter(function (recipe) { return recipe.category === category; });
-      if (grid) {
-        grid.innerHTML = items.length
-          ? items.map(card).join('')
+      var items = allRecipes.filter(function (recipe) { return recipe.category === category; });
+      if (list) {
+        list.innerHTML = items.length
+          ? items.map(drinkItem).join('')
           : '<p class="empty">Рецепты скоро появятся.</p>';
       }
       if (count) count.textContent = String(items.length);
     });
+    closeRecipe();
+  }
+
+  function closeRecipe() {
+    var panel = document.getElementById('recipe-panel');
+    if (panel) {
+      panel.hidden = true;
+      panel.innerHTML = '';
+    }
+    openId = '';
+    document.querySelectorAll('.drink-item').forEach(function (item) {
+      item.classList.remove('selected');
+      item.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function openRecipe(id) {
+    var panel = document.getElementById('recipe-panel');
+    if (!panel) return;
+    if (openId === id) {
+      closeRecipe();
+      return;
+    }
+    var recipe = allRecipes.filter(function (item) { return item.id === id; })[0];
+    if (!recipe) return;
+    openId = id;
+    panel.innerHTML = recipePanel(recipe);
+    panel.hidden = false;
+    var image = panel.querySelector('.card-image[data-src]');
+    if (image) {
+      image.src = image.getAttribute('data-src');
+      image.removeAttribute('data-src');
+    }
+    document.querySelectorAll('.drink-item').forEach(function (item) {
+      var active = item.getAttribute('data-id') === id;
+      item.classList.toggle('selected', active);
+      item.setAttribute('aria-expanded', String(active));
+    });
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function renderGarlandStrip(el, vertical) {
@@ -134,20 +179,9 @@
   }
 
   document.addEventListener('click', function (event) {
-    var button = event.target.closest('.toggle');
-    if (!button) return;
-    var details = button.parentElement.querySelector('.details');
-    var open = details.hidden;
-    details.hidden = !open;
-    if (open) {
-      var image = details.querySelector('.card-image[data-src]');
-      if (image) {
-        image.src = image.getAttribute('data-src');
-        image.removeAttribute('data-src');
-      }
-    }
-    button.textContent = open ? 'Скрыть рецепт' : 'Показать рецепт';
-    button.setAttribute('aria-expanded', String(open));
+    var item = event.target.closest('.drink-item');
+    if (!item) return;
+    openRecipe(item.getAttribute('data-id'));
   });
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -155,5 +189,5 @@
     renderGarland();
   });
   window.addEventListener('resize', renderGarland);
-  window.__drinks = { normalize: normalize, render: render, renderGarland: renderGarland, categories: CATEGORIES };
+  window.__drinks = { normalize: normalize, render: render, renderGarland: renderGarland, openRecipe: openRecipe, closeRecipe: closeRecipe, categories: CATEGORIES };
 })();
